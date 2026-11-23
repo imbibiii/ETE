@@ -226,6 +226,38 @@ footer{text-align:center;color:#7185a7;font-size:11px;padding:25px 0 5px}
 </head>
 
 <body>
+  
+<div id="eteUserModal" style="
+position:fixed;inset:0;z-index:9999;
+background:#071126ee;display:none;
+place-items:center;padding:20px;">
+
+  <div style="
+  background:#101e3c;border:1px solid #25395e;
+  border-radius:20px;padding:25px;
+  width:100%;max-width:380px;color:white;">
+
+    <h2>¡Bienvenido a ETE!</h2>
+    <p>Escribe tu nombre para comenzar a registrar tus actividades.</p>
+
+    <input id="eteUserName"
+    maxlength="40"
+    placeholder="Tu nombre"
+    style="
+    width:100%;padding:13px;border-radius:10px;
+    background:#09152c;color:white;
+    border:1px solid #398bff;">
+
+    <button onclick="eteRegisterUser()"
+    style="
+    width:100%;margin-top:15px;padding:13px;
+    border:0;border-radius:10px;
+    background:#398bff;color:white;font-weight:bold;">
+      Comenzar
+    </button>
+  </div>
+</div>
+
 <div class="app">
   <header class="topbar">
     <div class="brand">
@@ -953,5 +985,175 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+  
+<script>
+const ETE_URL = "https://script.google.com/macros/s/AKfycbwnumtOO1Bgr_6U466FN5S0ee-a1qBBjhzvoF7tiGxv23dKsAdGRZb9bMeaF0I4B0YYMA/exec";
+
+// Identidad del participante
+let eteName = localStorage.getItem("ete_user_name") || "";
+
+function eteRegisterUser() {
+  const name = document.getElementById("eteUserName")
+    .value.trim();
+
+  if (!name) {
+    alert("Escribe tu nombre para continuar.");
+    return;
+  }
+
+  eteName = name;
+  localStorage.setItem("ete_user_name", name);
+
+  document.getElementById("eteUserModal").style.display = "none";
+
+  eteSend("registro", "Inicio", "Nuevo participante", 0);
+}
+
+function eteSend(type, activity, option, seconds) {
+  if (!eteName) return;
+
+  const record = {
+    name: eteName,
+    type: type,
+    activity: activity,
+    option: option,
+    seconds: Math.round(seconds || 0)
+  };
+
+  fetch(ETE_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(record)
+  });
+}
+
+// Mostrar registro si todavía no hay nombre
+if (eteName) {
+  document.getElementById("eteUserModal").style.display = "none";
+} else {
+  document.getElementById("eteUserModal").style.display = "grid";
+}
+
+// Control del tiempo activo
+let eteLastActivity = Date.now();
+let eteLastSection = "Inicio";
+let eteSectionStart = Date.now();
+let eteLastSaved = Date.now();
+let eteActiveSeconds = 0;
+let eteSessionSeconds = 0;
+
+function eteIsActive() {
+  return !document.hidden &&
+    Date.now() - eteLastActivity < 60000;
+}
+
+function eteTouch() {
+  eteLastActivity = Date.now();
+}
+
+["click", "keydown", "touchstart", "scroll"].forEach(event => {
+  document.addEventListener(event, eteTouch, {passive:true});
+});
+
+function eteSaveTime() {
+  const now = Date.now();
+
+  if (eteIsActive()) {
+    const seconds = Math.floor((now - eteLastSaved) / 1000);
+
+    if (seconds > 0 && seconds <= 40) {
+      eteActiveSeconds += seconds;
+      eteSessionSeconds += seconds;
+    }
+  }
+
+  eteLastSaved = now;
+}
+
+function eteSaveSection() {
+  eteSaveTime();
+
+  if (eteActiveSeconds > 0) {
+    eteSend(
+      "tiempo de sección",
+      eteLastSection,
+      "Tiempo activo",
+      eteActiveSeconds
+    );
+    eteActiveSeconds = 0;
+  }
+
+  eteSectionStart = Date.now();
+}
+
+function eteChangeSection(section) {
+  if (!eteName) return;
+
+  eteSaveSection();
+  eteLastSection = section;
+}
+
+// Guardar tiempo periódicamente
+setInterval(() => {
+  eteSaveSection();
+}, 30000);
+
+// Registrar tiempo cuando se abandona la página
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    eteSaveSection();
+  } else {
+    eteLastActivity = Date.now();
+    eteLastSaved = Date.now();
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  eteSaveSection();
+});
+
+// Registrar las opciones seleccionadas
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-ete-option]");
+
+  if (!button || !eteName) return;
+
+  eteSend(
+    "opción seleccionada",
+    button.dataset.eteSection || eteLastSection,
+    button.dataset.eteOption,
+    0
+  );
+});
+
+// Registrar cuánto dura una actividad específica
+function eteStartActivity(name) {
+  window.eteCurrentActivity = {
+    name: name,
+    start: Date.now()
+  };
+}
+
+function eteFinishActivity() {
+  if (!window.eteCurrentActivity) return;
+
+  const seconds = Math.round(
+    (Date.now() - window.eteCurrentActivity.start) / 1000
+  );
+
+  eteSend(
+    "duración de actividad",
+    eteLastSection,
+    window.eteCurrentActivity.name,
+    seconds
+  );
+
+  window.eteCurrentActivity = null;
+}
+</script>
+
 </body>
 </html>
