@@ -276,31 +276,71 @@ place-items:center;padding:20px;">
     </aside>
 
     <main>
-      <!-- INICIO -->
-      <section class="page active" id="home">
-        <div class="hero">
-          <div class="eyebrow">Tu centro de control</div>
-          <h2 id="greeting">Tu tiempo importa.</h2>
-          <p>Organiza tus tareas, avanza a tu ritmo y recuerda que descansar también forma parte del progreso.</p>
-          <button class="btn" onclick="showPage('agenda')">Organizar mi día ↗</button>
-        </div>
+     <!-- INICIO -->
+<section class="page active" id="home">
 
-        <div class="stats">
-          <div class="stat"><div class="label">Tareas pendientes</div><div class="number" id="homePending">0</div><div class="sub">Un paso a la vez</div></div>
-          <div class="stat"><div class="label">Completadas</div><div class="number" id="homeDone">0</div><div class="sub">Progreso real</div></div>
-          <div class="stat"><div class="label">Minutos de enfoque</div><div class="number" id="homeMinutes">0</div><div class="sub">Sesiones completas</div></div>
-        </div>
+  <div class="hero">
+    <div class="eyebrow">Tu centro de control</div>
+    <h2 id="greeting">Tu tiempo importa.</h2>
+    <p>Organiza tus tareas, avanza a tu ritmo y recuerda que descansar también forma parte del progreso.</p>
+    <button class="btn" onclick="showPage('agenda')">
+      Organizar mi día ↗
+    </button>
+  </div>
 
-        <div class="section-head"><h3>¿Qué necesitas hoy?</h3></div>
-        <div class="features">
-          <div class="feature" onclick="showPage('agenda')"><div class="symbol">▤</div><h3>Mi agenda</h3><p>Registra, busca y organiza tus actividades.</p></div>
-          <div class="feature" onclick="showPage('focus')"><div class="symbol">◷</div><h3>Modo enfoque</h3><p>Trabaja por intervalos y toma pausas.</p></div>
-          <div class="feature" onclick="showPage('progress')"><div class="symbol">↗</div><h3>Mi progreso</h3><p>Consulta tus tareas y sesiones completadas.</p></div>
-          <div class="feature" onclick="showPage('consejos')">
-  <div class="symbol">✧</div>
-  <h3>Consejos</h3>
-  <p>Descubre recomendaciones para mejorar tus hábitos digitales.</p>
-</div>
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Tareas pendientes</div>
+      <div class="number" id="homePending">0</div>
+      <div class="sub">Un paso a la vez</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Completadas</div>
+      <div class="number" id="homeDone">0</div>
+      <div class="sub">Progreso real</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Minutos de enfoque</div>
+      <div class="number" id="homeMinutes">0</div>
+      <div class="sub">Sesiones completas</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h3>¿Qué necesitas hoy?</h3>
+  </div>
+
+  <div class="features">
+
+    <div class="feature" onclick="showPage('agenda')">
+      <div class="symbol">▤</div>
+      <h3>Mi agenda</h3>
+      <p>Registra, busca y organiza tus actividades.</p>
+    </div>
+
+    <div class="feature" onclick="showPage('focus')">
+      <div class="symbol">◷</div>
+      <h3>Modo enfoque</h3>
+      <p>Trabaja por intervalos y toma pausas.</p>
+    </div>
+
+    <div class="feature" onclick="showPage('progress')">
+      <div class="symbol">↗</div>
+      <h3>Mi progreso</h3>
+      <p>Consulta tus tareas y sesiones completadas.</p>
+    </div>
+
+    <div class="feature" onclick="showPage('consejos')">
+      <div class="symbol">✧</div>
+      <h3>Consejos</h3>
+      <p>Descubre recomendaciones para mejorar tus hábitos digitales.</p>
+    </div>
+
+  </div>
+
+</section>
 
       <!-- AGENDA -->
       <section class="page" id="agenda">
@@ -527,7 +567,7 @@ const NAV = [
   {id:"agenda",icon:"▤",label:"Agenda"},
   {id:"focus",icon:"◷",label:"Enfoque"},
   {id:"progress",icon:"↗",label:"Progreso"},
-  {id:"ander",icon:"✧",label:"Consejos"}
+  {id:"consejos",icon:"✧",label:"Consejos"}
 ];
 
 function readStore(key,fallback){
@@ -573,12 +613,13 @@ function showPage(id) {
 
   window.scrollTo({top:0, behavior:"smooth"});
 
-  const sectionNames = {
-    home: "Inicio",
-    agenda: "Agenda",
-    focus: "Enfoque",
-    progress: "Progreso",
-    consejos: "Consejos"
+A.N.D.E.R
+  home: "Inicio",
+  agenda: "Agenda",
+  focus: "Enfoque",
+  progress: "Progreso",
+  consejos: "Consejos"
+};
   };
 
   if (sectionNames[id]) {
