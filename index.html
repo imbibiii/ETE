@@ -296,9 +296,11 @@ place-items:center;padding:20px;">
           <div class="feature" onclick="showPage('agenda')"><div class="symbol">▤</div><h3>Mi agenda</h3><p>Registra, busca y organiza tus actividades.</p></div>
           <div class="feature" onclick="showPage('focus')"><div class="symbol">◷</div><h3>Modo enfoque</h3><p>Trabaja por intervalos y toma pausas.</p></div>
           <div class="feature" onclick="showPage('progress')"><div class="symbol">↗</div><h3>Mi progreso</h3><p>Consulta tus tareas y sesiones completadas.</p></div>
-          <div class="feature" onclick="showPage('ander')"><div class="symbol">✧</div><h3>Hablar con A.N.D.E.R.</h3><p>Elige una pregunta y recibe consejos.</p></div>
-        </div>
-      </section>
+          <div class="feature" onclick="showPage('consejos')">
+  <div class="symbol">✧</div>
+  <h3>Consejos</h3>
+  <p>Descubre recomendaciones para mejorar tus hábitos digitales.</p>
+</div>
 
       <!-- AGENDA -->
       <section class="page" id="agenda">
@@ -413,68 +415,75 @@ place-items:center;padding:20px;">
         </div>
       </section>
 
-      <!-- A.N.D.E.R. -->
-      <section class="page" id="ander">
-        <div class="section-head">
-          <h2>A.N.D.E.R.</h2>
-          <span class="top-chip">ASISTENTE ETE</span>
-        </div>
+    <!-- CONSEJOS -->
+<section class="page" id="consejos">
+  <div class="section-head">
+    <h2>Consejos</h2>
+    <span class="top-chip">HÁBITOS DIGITALES</span>
+  </div>
 
-        <div class="panel">
-          <div class="eyebrow">Tu asistente personal</div>
-          <h3 style="margin-top:10px">¿Sobre qué quieres saber?</h3>
-          <p class="muted">Selecciona una pregunta para recibir consejos sobre tu tiempo y tus hábitos digitales.</p>
+  <div class="panel">
+    <div class="eyebrow">Pequeños cambios, grandes avances</div>
+    <h3 style="margin-top:10px">¿Qué te gustaría mejorar?</h3>
+    <p class="muted">
+      Selecciona un tema para descubrir recomendaciones que te ayuden
+      a organizar tu tiempo y utilizar la tecnología de manera equilibrada.
+    </p>
 
-          <div class="ai-options" id="aiOptions">
-            <button class="ai-option" onclick="askAnder('organizar')">
-              <span class="option-icon">▤</span>
-              <span><strong>¿Cómo puedo organizar mis tareas?</strong><small>Planifica mejor tu tiempo de estudio.</small></span>
-              <span>›</span>
-            </button>
+    <div class="ai-options">
+      <button class="ai-option" onclick="showAdvice('organizar')">
+        <span class="option-icon">▤</span>
+        <span><strong>¿Cómo puedo organizar mis tareas?</strong>
+        <small>Planifica mejor tu tiempo de estudio.</small></span>
+        <span>›</span>
+      </button>
 
-            <button class="ai-option" onclick="askAnder('pantallas')">
-              <span class="option-icon">◉</span>
-              <span><strong>¿Cómo puedo usar menos las pantallas?</strong><small>Mejora tus hábitos digitales.</small></span>
-              <span>›</span>
-            </button>
+      <button class="ai-option" onclick="showAdvice('pantallas')">
+        <span class="option-icon">◉</span>
+        <span><strong>¿Cómo puedo usar menos las pantallas?</strong>
+        <small>Mejora tus hábitos digitales.</small></span>
+        <span>›</span>
+      </button>
 
-            <button class="ai-option" onclick="askAnder('concentracion')">
-              <span class="option-icon">◎</span>
-              <span><strong>¿Cómo puedo concentrarme mejor?</strong><small>Reduce las distracciones al estudiar.</small></span>
-              <span>›</span>
-            </button>
+      <button class="ai-option" onclick="showAdvice('concentracion')">
+        <span class="option-icon">◎</span>
+        <span><strong>¿Cómo puedo concentrarme mejor?</strong>
+        <small>Reduce las distracciones al estudiar.</small></span>
+        <span>›</span>
+      </button>
 
-            <button class="ai-option" onclick="askAnder('descanso')">
-              <span class="option-icon">☾</span>
-              <span><strong>¿Por qué son importantes los descansos?</strong><small>Equilibra el estudio y el bienestar.</small></span>
-              <span>›</span>
-            </button>
+      <button class="ai-option" onclick="showAdvice('descanso')">
+        <span class="option-icon">☾</span>
+        <span><strong>¿Por qué son importantes los descansos?</strong>
+        <small>Equilibra el estudio y el bienestar.</small></span>
+        <span>›</span>
+      </button>
 
-            <button class="ai-option" onclick="askAnder('efectos')">
-              <span class="option-icon">↗</span>
-              <span><strong>¿Qué pasa si uso demasiado el celular?</strong><small>Conoce sus posibles efectos.</small></span>
-              <span>›</span>
-            </button>
+      <button class="ai-option" onclick="showAdvice('efectos')">
+        <span class="option-icon">↗</span>
+        <span><strong>¿Qué pasa si uso demasiado el celular?</strong>
+        <small>Conoce sus posibles efectos.</small></span>
+        <span>›</span>
+      </button>
 
-            <button class="ai-option" onclick="askAnder('rutina')">
-              <span class="option-icon">✧</span>
-              <span><strong>¿Cómo creo una rutina equilibrada?</strong><small>Combina estudio, ocio y descanso.</small></span>
-              <span>›</span>
-            </button>
-          </div>
+      <button class="ai-option" onclick="showAdvice('rutina')">
+        <span class="option-icon">✧</span>
+        <span><strong>¿Cómo creo una rutina equilibrada?</strong>
+        <small>Combina estudio, ocio y descanso.</small></span>
+        <span>›</span>
+      </button>
+    </div>
+  </div>
 
-          <div class="chat-box" id="chatBox" aria-live="polite">
-            <div class="bubble bot">Hola, soy A.N.D.E.R. Elige una de las opciones para comenzar.</div>
-          </div>
-
-          <div class="row" style="justify-content:space-between">
-            <span class="thinking-note">A.N.D.E.R. · Tu tiempo, tu ritmo</span>
-            <button class="btn secondary small" onclick="resetChat()">Reiniciar conversación</button>
-          </div>
-
-          <div class="notice">Esta versión utiliza respuestas preparadas y una espera simulada. Para conversar con una inteligencia artificial real se necesita conectar un servicio de IA.</div>
-        </div>
-      </section>
+  <div class="panel" id="adviceResult" style="display:none">
+    <div class="eyebrow">RECOMENDACIÓN ETE</div>
+    <h3 id="adviceTitle"></h3>
+    <p id="adviceText" class="muted"></p>
+    <button class="btn secondary small" onclick="closeAdvice()">
+      Volver a los consejos
+    </button>
+  </div>
+</section>
 
       <!-- PERSONALIZACIÓN -->
       <section class="page" id="settings">
@@ -523,7 +532,7 @@ const NAV = [
   {id:"agenda",icon:"▤",label:"Agenda"},
   {id:"focus",icon:"◷",label:"Enfoque"},
   {id:"progress",icon:"↗",label:"Progreso"},
-  {id:"ander",icon:"✧",label:"A.N.D.E.R."}
+  {id:"ander",icon:"✧",label:"Consejos"}
 ];
 
 function readStore(key,fallback){
@@ -558,12 +567,32 @@ function escapeHTML(value){
   }[c]));
 }
 
-function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(id==="agenda")renderTasks();
-  if(id==="progress")renderStats();
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.toggle("active", p.id === id)
+  );
+
+  document.querySelectorAll(".navbtn").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === id)
+  );
+
+  window.scrollTo({top:0, behavior:"smooth"});
+
+  const sectionNames = {
+    home: "Inicio",
+    agenda: "Agenda",
+    focus: "Enfoque",
+    progress: "Progreso",
+    consejos: "Consejos"
+  };
+
+  if (sectionNames[id]) {
+    eteChangeSection(sectionNames[id]);
+    eteSend("visita de sección", sectionNames[id], "Ingresó a la sección", 0);
+  }
+
+  if (id === "agenda") renderTasks();
+  if (id === "progress") renderStats();
 }
 
 function buildNav(){
@@ -664,6 +693,7 @@ $("taskForm").addEventListener("submit",e=>{
   renderTasks();
   renderStats();
   notify("Tarea guardada");
+  eteSend("actividad", "Agenda", "Añadió una tarea", 0);
 });
 
 ["taskSearch","taskFilter","taskSort"].forEach(id=>{
@@ -678,6 +708,12 @@ function toggleTask(id){
   renderTasks();
   renderStats();
   notify(task.done?"¡Tarea completada!":"Tarea pendiente");
+  eteSend(
+  "actividad",
+  "Agenda",
+  task.done ? "Completó una tarea" : "Marcó una tarea como pendiente",
+  0
+);
 }
 
 function deleteTask(id){
@@ -846,6 +882,12 @@ function tickTimer(){
     timerRemaining=0;
     focusStats.minutes+=Math.round(timerDuration/60);
     focusStats.sessions++;
+    eteSend(
+  "sesión completada",
+  "Enfoque",
+  "Sesión de " + Math.round(timerDuration / 60) + " minutos",
+  timerDuration
+);
     saveAll();
     renderStats();
     displayTimer();
@@ -887,88 +929,54 @@ document.addEventListener("visibilitychange",()=>{
   if(!document.hidden&&timerRunning)tickTimer();
 });
 
-/* A.N.D.E.R.: preguntas predeterminadas y espera animada */
-const anderAnswers={
-  organizar:{
-    question:"¿Cómo puedo organizar mis tareas?",
-    answer:"Para organizarte mejor, anota tus tareas, ordénalas según su prioridad y divide las más grandes en pasos pequeños. Reserva un horario para estudiar y otro para descansar. Puedes registrar tus actividades en la agenda de ETE."
+/* CONSEJOS ETE */
+
+const adviceData = {
+  organizar: {
+    question: "¿Cómo puedo organizar mis tareas?",
+    answer: "Anota tus actividades, ordénalas según su importancia y establece fechas para realizarlas. Divide las tareas grandes en pasos pequeños y utiliza la Agenda de ETE para llevar un registro."
   },
-  pantallas:{
-    question:"¿Cómo puedo usar menos las pantallas?",
-    answer:"Empieza identificando cuándo utilizas el celular sin una razón concreta. Establece momentos sin pantallas, desactiva las notificaciones innecesarias y dedica parte de tu tiempo libre a actividades fuera del dispositivo. Los cambios pequeños y constantes suelen ser más fáciles de mantener."
+  pantallas: {
+    question: "¿Cómo puedo usar menos las pantallas?",
+    answer: "Identifica cuándo utilizas el celular sin una razón concreta. Establece momentos sin pantallas, desactiva notificaciones innecesarias y dedica parte de tu tiempo a actividades fuera del dispositivo."
   },
-  concentracion:{
-    question:"¿Cómo puedo concentrarme mejor?",
-    answer:"Antes de empezar, elige una tarea concreta. Silencia las notificaciones que no necesitas, prepara tus materiales y trabaja durante un tiempo que te resulte cómodo. Después, toma una pausa breve. Si te distraes, vuelve a la actividad sin castigarte por ello."
+  concentracion: {
+    question: "¿Cómo puedo concentrarme mejor?",
+    answer: "Elige una tarea concreta, prepara tus materiales y silencia las notificaciones que puedan distraerte. Utiliza el temporizador de Enfoque y toma descansos cuando los necesites."
   },
-  descanso:{
-    question:"¿Por qué son importantes los descansos?",
-    answer:"Los descansos permiten cambiar de actividad y recuperarte del esfuerzo mental. Puedes levantarte, estirarte, beber agua o conversar con alguien. Alternar trabajo y descanso puede ayudarte a mantener la atención y evitar que estudiar se convierta en una sesión interminable."
+  descanso: {
+    question: "¿Por qué son importantes los descansos?",
+    answer: "Los descansos permiten recuperarte del esfuerzo mental. Puedes levantarte, estirarte, beber agua o realizar alguna actividad diferente antes de continuar."
   },
-  efectos:{
-    question:"¿Qué pasa si uso demasiado el celular?",
-    answer:"El uso excesivo o poco equilibrado puede interferir con el sueño, la concentración, las actividades escolares y el tiempo con otras personas. El efecto depende de cómo, cuándo y para qué utilizas el dispositivo. La meta no es dejar toda la tecnología, sino aprender a usarla de manera consciente."
+  efectos: {
+    question: "¿Qué pasa si uso demasiado el celular?",
+    answer: "Un uso excesivo o poco equilibrado puede afectar el sueño, la concentración, las actividades escolares y el tiempo que compartes con otras personas. Lo importante es aprender a utilizar la tecnología conscientemente."
   },
-  rutina:{
-    question:"¿Cómo creo una rutina equilibrada?",
-    answer:"Empieza con tres bloques: responsabilidades, tiempo libre y descanso. Anota tus tareas importantes, reserva momentos para moverte y compartir con otras personas, y procura mantener un horario de sueño regular. Ajusta tu rutina según tus necesidades, sin intentar llenar cada minuto del día."
+  rutina: {
+    question: "¿Cómo creo una rutina equilibrada?",
+    answer: "Organiza tu día considerando tus responsabilidades, el tiempo libre y el descanso. Establece horarios realistas y reserva momentos para estudiar, moverte y compartir con otras personas."
   }
 };
 
-let anderThinking=false;
-let anderTimer=null;
+function showAdvice(topic) {
+  const item = adviceData[topic];
+  if (!item) return;
 
-function askAnder(topic){
-  if(anderThinking)return;
+  $("adviceTitle").textContent = item.question;
+  $("adviceText").textContent = item.answer;
+  $("adviceResult").style.display = "block";
 
-  const item=anderAnswers[topic];
-  if(!item)return;
+  eteSend("consejo consultado", "Consejos", item.question, 0);
 
-  anderThinking=true;
-  const buttons=document.querySelectorAll(".ai-option");
-  buttons.forEach(button=>button.disabled=true);
-
-  const box=$("chatBox");
-
-  const question=document.createElement("div");
-  question.className="bubble user";
-  question.textContent=item.question;
-  box.appendChild(question);
-
-  const thinking=document.createElement("div");
-  thinking.className="bubble bot thinking";
-  thinking.textContent="A.N.D.E.R. está pensando…";
-  box.appendChild(thinking);
-  box.scrollTop=box.scrollHeight;
-
-  anderTimer=setTimeout(()=>{
-    thinking.remove();
-
-    const answer=document.createElement("div");
-    answer.className="bubble bot";
-    answer.textContent=item.answer;
-    box.appendChild(answer);
-    box.scrollTop=box.scrollHeight;
-
-    buttons.forEach(button=>button.disabled=false);
-    anderThinking=false;
-    anderTimer=null;
-  },2200);
+  $("adviceResult").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
-function resetChat(){
-  clearTimeout(anderTimer);
-  anderTimer=null;
-  anderThinking=false;
-
-  document.querySelectorAll(".ai-option").forEach(button=>button.disabled=false);
-
-  $("chatBox").innerHTML=
-    '<div class="bubble bot">Hola, soy A.N.D.E.R. Elige una de las opciones para comenzar.</div>';
-
-  notify("Conversación reiniciada");
+function closeAdvice() {
+  $("adviceResult").style.display = "none";
 }
-
 /* INICIALIZACIÓN */
 buildNav();
 loadSettings();
