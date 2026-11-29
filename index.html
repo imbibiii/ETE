@@ -417,73 +417,68 @@ place-items:center;padding:20px;">
 
     <!-- CONSEJOS -->
 <section class="page" id="consejos">
-  <div class="section-head">
-    <h2>Consejos</h2>
-    <span class="top-chip">HÁBITOS DIGITALES</span>
+ 
+<section class="page" id="consejos">
+
+  <div class="page-header">
+    <h1>Consejos</h1>
+    <p>Pequeños cambios para mejorar tu relación con la tecnología.</p>
   </div>
 
-  <div class="panel">
-    <div class="eyebrow">Pequeños cambios, grandes avances</div>
-    <h3 style="margin-top:10px">¿Qué te gustaría mejorar?</h3>
-    <p class="muted">
-      Selecciona un tema para descubrir recomendaciones que te ayuden
-      a organizar tu tiempo y utilizar la tecnología de manera equilibrada.
-    </p>
+  <div class="advice-grid">
 
-    <div class="ai-options">
-      <button class="ai-option" onclick="showAdvice('organizar')">
-        <span class="option-icon">▤</span>
-        <span><strong>¿Cómo puedo organizar mis tareas?</strong>
-        <small>Planifica mejor tu tiempo de estudio.</small></span>
-        <span>›</span>
-      </button>
-
-      <button class="ai-option" onclick="showAdvice('pantallas')">
-        <span class="option-icon">◉</span>
-        <span><strong>¿Cómo puedo usar menos las pantallas?</strong>
-        <small>Mejora tus hábitos digitales.</small></span>
-        <span>›</span>
-      </button>
-
-      <button class="ai-option" onclick="showAdvice('concentracion')">
-        <span class="option-icon">◎</span>
-        <span><strong>¿Cómo puedo concentrarme mejor?</strong>
-        <small>Reduce las distracciones al estudiar.</small></span>
-        <span>›</span>
-      </button>
-
-      <button class="ai-option" onclick="showAdvice('descanso')">
-        <span class="option-icon">☾</span>
-        <span><strong>¿Por qué son importantes los descansos?</strong>
-        <small>Equilibra el estudio y el bienestar.</small></span>
-        <span>›</span>
-      </button>
-
-      <button class="ai-option" onclick="showAdvice('efectos')">
-        <span class="option-icon">↗</span>
-        <span><strong>¿Qué pasa si uso demasiado el celular?</strong>
-        <small>Conoce sus posibles efectos.</small></span>
-        <span>›</span>
-      </button>
-
-      <button class="ai-option" onclick="showAdvice('rutina')">
-        <span class="option-icon">✧</span>
-        <span><strong>¿Cómo creo una rutina equilibrada?</strong>
-        <small>Combina estudio, ocio y descanso.</small></span>
-        <span>›</span>
-      </button>
+    <div class="advice-card">
+      <div class="advice-icon">⏰</div>
+      <h3>Organiza tu tiempo</h3>
+      <p>Aprende a distribuir tus actividades durante el día.</p>
+      <button onclick="showAdvice('tiempo')">Ver consejo</button>
     </div>
+
+    <div class="advice-card">
+      <div class="advice-icon">📱</div>
+      <h3>Reduce las distracciones</h3>
+      <p>Evita revisar constantemente las notificaciones.</p>
+      <button onclick="showAdvice('distracciones')">Ver consejo</button>
+    </div>
+
+    <div class="advice-card">
+      <div class="advice-icon">🌙</div>
+      <h3>Descansa de las pantallas</h3>
+      <p>Incluye momentos sin dispositivos en tu rutina.</p>
+      <button onclick="showAdvice('descanso')">Ver consejo</button>
+    </div>
+
+    <div class="advice-card">
+      <div class="advice-icon">📚</div>
+      <h3>Concéntrate al estudiar</h3>
+      <p>Crea un espacio donde puedas estudiar sin interrupciones.</p>
+      <button onclick="showAdvice('estudio')">Ver consejo</button>
+    </div>
+
+    <div class="advice-card">
+      <div class="advice-icon">🎯</div>
+      <h3>Establece metas</h3>
+      <p>Propón pequeños objetivos para administrar tu tiempo.</p>
+      <button onclick="showAdvice('metas')">Ver consejo</button>
+    </div>
+
+    <div class="advice-card">
+      <div class="advice-icon">🌳</div>
+      <h3>Realiza otras actividades</h3>
+      <p>Dedica tiempo a tus pasatiempos y actividades fuera de la pantalla.</p>
+      <button onclick="showAdvice('actividades')">Ver consejo</button>
+    </div>
+
   </div>
 
-  <div class="panel" id="adviceResult" style="display:none">
-    <div class="eyebrow">RECOMENDACIÓN ETE</div>
-    <h3 id="adviceTitle"></h3>
-    <p id="adviceText" class="muted"></p>
-    <button class="btn secondary small" onclick="closeAdvice()">
-      Volver a los consejos
-    </button>
+  <div id="adviceResult" class="advice-result" style="display:none;">
+    <h2 id="adviceTitle"></h2>
+    <p id="adviceText"></p>
+    <button onclick="closeAdvice()">Cerrar</button>
   </div>
+
 </section>
+
 
       <!-- PERSONALIZACIÓN -->
       <section class="page" id="settings">
@@ -1161,6 +1156,48 @@ function eteFinishActivity() {
 
   window.eteCurrentActivity = null;
 }
+  
+const adviceData = {
+  tiempo: {
+    title: "Organiza tu tiempo",
+    text: "Crea un horario para tus actividades. Separa momentos para estudiar, descansar y utilizar tus dispositivos."
+  },
+  distracciones: {
+    title: "Reduce las distracciones",
+    text: "Silencia las notificaciones que no sean necesarias mientras estudias o realizas una actividad importante."
+  },
+  descanso: {
+    title: "Descansa de las pantallas",
+    text: "Haz pausas durante el uso de dispositivos. Aprovecha ese tiempo para caminar, estirarte o descansar la vista."
+  },
+  estudio: {
+    title: "Concéntrate al estudiar",
+    text: "Busca un lugar tranquilo, organiza tus materiales y mantén el celular alejado mientras estudias."
+  },
+  metas: {
+    title: "Establece metas",
+    text: "Comienza con objetivos pequeños y realistas. Por ejemplo, dedicar un tiempo específico a tus tareas antes de entrar a tus redes sociales."
+  },
+  actividades: {
+    title: "Realiza otras actividades",
+    text: "Prueba leer, dibujar, practicar algún deporte o compartir tiempo con otras personas sin depender de una pantalla."
+  }
+};
+
+function showAdvice(type) {
+  const advice = adviceData[type];
+
+  if (!advice) return;
+
+  document.getElementById("adviceTitle").textContent = advice.title;
+  document.getElementById("adviceText").textContent = advice.text;
+  document.getElementById("adviceResult").style.display = "block";
+}
+
+function closeAdvice() {
+  document.getElementById("adviceResult").style.display = "none";
+}
+
 </script>
 
 </body>
